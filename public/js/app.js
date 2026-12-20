@@ -70,6 +70,42 @@ document.documentElement.classList.add('js');
     window.addEventListener('scroll', perbaruiNavbar, { passive: true });
     perbaruiNavbar();
 
+    const rentangHarga = document.getElementById('cariRentangHarga');
+    const hargaMin = document.getElementById('cariHargaMin');
+    const hargaMaks = document.getElementById('cariHargaMaks');
+    const petaRentangHarga = {
+        '': ['', ''],
+        '0-999999': ['0', '999999'],
+        '1000000-1500000': ['1000000', '1500000'],
+        '1500001-2000000': ['1500001', '2000000'],
+        '2000001-': ['2000001', '']
+    };
+
+    function perbaruiRentangHarga() {
+        if (!rentangHarga || !hargaMin || !hargaMaks) {
+            return;
+        }
+
+        const nilai = rentangHarga.value;
+        let batas = petaRentangHarga[nilai];
+
+        if (!batas && nilai.startsWith('legacy:')) {
+            batas = ['', nilai.slice(7)];
+        }
+
+        if (!batas) {
+            return;
+        }
+
+        hargaMin.value = batas[0];
+        hargaMaks.value = batas[1];
+    }
+
+    if (rentangHarga) {
+        rentangHarga.addEventListener('change', perbaruiRentangHarga);
+        perbaruiRentangHarga();
+    }
+
     const formatAngka = new Intl.NumberFormat('id-ID');
     const elemen = Array.from(document.querySelectorAll('.reveal, [data-count]'));
 
@@ -140,5 +176,40 @@ document.documentElement.classList.add('js');
 
     elemen.forEach(function (el) {
         pengamat.observe(el);
+    });
+})();
+
+(function () {
+    const modal = document.getElementById('modalFotoKamar');
+
+    if (!modal) {
+        return;
+    }
+
+    const gambar = document.getElementById('gambarModalFoto');
+    const judul = document.getElementById('judulModalFoto');
+
+    modal.addEventListener('shown.bs.modal', function (event) {
+        const pemicu = event.relatedTarget;
+
+        if (!pemicu || !gambar || !judul) {
+            return;
+        }
+
+        const foto = pemicu.dataset.foto || '';
+        const nomor = pemicu.dataset.nomor || '';
+
+        gambar.src = foto;
+        gambar.alt = 'Kamar ' + nomor + ' Arunika Kost';
+        judul.textContent = 'Kamar ' + nomor;
+    });
+
+    modal.addEventListener('hidden.bs.modal', function () {
+        if (!gambar) {
+            return;
+        }
+
+        gambar.removeAttribute('src');
+        gambar.alt = '';
     });
 })();

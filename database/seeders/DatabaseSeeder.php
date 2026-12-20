@@ -30,24 +30,35 @@ class DatabaseSeeder extends Seeder
 
         $kamars = [];
         $daftar = [
-            ['101', 'tersedia'],
-            ['102', 'terisi'],
-            ['103', 'tersedia'],
-            ['104', 'dipesan'],
-            ['105', 'perbaikan'],
-            ['106', 'tersedia'],
+            ['101', 'Standar', 9, 1200000, 'tersedia', 'Kamar standar yang rapi dan berventilasi baik, cocok untuk hunian harian.', 'Kasur, Lemari, Meja belajar, Kipas angin, Kamar mandi dalam, WiFi'],
+            ['102', 'Ekonomi', 8, 950000, 'terisi', 'Kamar ekonomi dengan fasilitas dasar yang memadai untuk kebutuhan sehari-hari.', 'Kasur, Lemari, Meja belajar, Kipas angin, Kamar mandi luar, WiFi'],
+            ['103', 'Deluxe AC', 12, 1750000, 'tersedia', 'Kamar deluxe yang lebih lega dengan AC dan air panas untuk kenyamanan ekstra.', 'Kasur, Lemari, Meja kerja, AC, Water heater, Kamar mandi dalam, WiFi'],
+            ['104', 'Standar AC', 10, 1500000, 'dipesan', 'Kamar standar ber-AC dengan area kerja yang nyaman untuk belajar atau bekerja.', 'Kasur, Lemari, Meja belajar, AC, Kamar mandi dalam, WiFi'],
+            ['105', 'Ekonomi', 8, 900000, 'perbaikan', 'Kamar ekonomi yang sedang dalam perbaikan dan segera tersedia kembali.', 'Kasur, Lemari, Kipas angin, Kamar mandi luar'],
+            ['106', 'Premium', 15, 2100000, 'tersedia', 'Kamar premium paling luas dengan balkon pribadi dan fasilitas lengkap.', 'Kasur, Lemari besar, Meja kerja, AC, Water heater, Kamar mandi dalam, Balkon, WiFi'],
         ];
 
-        foreach ($daftar as [$nomor, $status]) {
+        foreach ($daftar as [$nomor, $tipe, $ukuran, $harga, $status, $deskripsi, $fasilitasKamar]) {
+            $foto = null;
+
+            foreach (glob(public_path("images/kamar/kamar-{$nomor}.*")) ?: [] as $file) {
+                if (is_file($file)) {
+                    $foto = 'images/kamar/'.basename($file);
+
+                    break;
+                }
+            }
+
             $kamars[$nomor] = Kamar::create([
                 'kos_id' => $kos->id,
                 'nomor' => $nomor,
-                'tipe' => 'Standar',
-                'ukuran' => 9,
-                'harga' => 1200000,
-                'deskripsi' => 'Kamar nyaman dengan ventilasi baik.',
-                'fasilitas' => 'Kasur, Lemari, Meja, Kamar mandi dalam, WiFi',
+                'tipe' => $tipe,
+                'ukuran' => $ukuran,
+                'harga' => $harga,
+                'deskripsi' => $deskripsi,
+                'fasilitas' => $fasilitasKamar,
                 'status' => $status,
+                'foto' => $foto,
             ]);
         }
 
@@ -57,7 +68,7 @@ class DatabaseSeeder extends Seeder
             'kamar_id' => $kamars['102']->id,
             'nama' => 'Rina Penyewa',
             'tgl_mulai' => now()->subMonths(2)->toDateString(),
-            'harga_sewa' => 1200000,
+            'harga_sewa' => 950000,
             'status' => 'aktif',
             'created_at' => now(),
             'updated_at' => now(),
@@ -68,7 +79,7 @@ class DatabaseSeeder extends Seeder
             'nomor' => 'INV-0001',
             'periode' => now()->format('Y-m'),
             'jenis' => 'sewa',
-            'total' => 1200000,
+            'total' => 950000,
             'jatuh_tempo' => now()->addDays(7)->toDateString(),
             'status' => 'belum_dibayar',
             'created_at' => now(),
