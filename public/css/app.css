@@ -1541,3 +1541,69 @@ html.js .reveal.muncul {
     .nav-kos .container { padding-top: .45rem; padding-bottom: .45rem; }
     .nav-kos .navbar-brand { margin-right: .75rem; }
 }
+
+/* Modul penghuni */
+.tabel-penghuni {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--teks);
+    --bs-table-border-color: var(--garis);
+    --bs-table-hover-bg: var(--hover-lembut);
+    min-width: 760px;
+    color: var(--teks);
+    vertical-align: middle;
+}
+.tabel-penghuni th {
+    color: var(--redup);
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    white-space: nowrap;
+}
+.tabel-penghuni td { color: var(--teks); }
+.penghuni-aksi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .4rem;
+}
+.kode-password {
+    display: inline-block;
+    padding: .45rem .75rem;
+    border-radius: 10px;
+    background: var(--kartu);
+    border: 1px solid var(--garis);
+    color: var(--judul);
+    font-weight: 700;
+    word-break: break-all;
+}
+.penghuni-form-aksi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+.detail-label {
+    color: var(--redup);
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.detail-nilai {
+    color: var(--teks);
+    font-weight: 500;
+    margin-top: .2rem;
+    word-break: break-word;
+}
+.tagihan-penghuni-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .8rem 0;
+    border-bottom: 1px solid var(--garis);
+}
+.tagihan-penghuni-row:last-child { border-bottom: 0; }
+@media (max-width: 575.99px) {
+    .penghuni-aksi { justify-content: flex-start; }
+    .kode-password { width: 100%; }
+}
