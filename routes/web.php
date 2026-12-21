@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AktivasiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
@@ -14,10 +15,15 @@ Route::post('/daftar', [AuthController::class, 'register'])->name('register.pros
 Route::post('/keluar', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/aktivasi', [AktivasiController::class, 'show'])->name('aktivasi');
+    Route::post('/aktivasi', [AktivasiController::class, 'simpan'])->name('aktivasi.simpan');
 
-    // Contoh membatasi halaman untuk peran tertentu (dipakai modul teman-teman):
-    // Route::middleware(\App\Http\Middleware\RoleMiddleware::class . ':admin,pemilik')->group(function () {
-    //     ...
-    // });
+    Route::middleware('password.diganti')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+        // Route modul dimuat per file agar minim konflik git antar tim.
+        foreach (glob(__DIR__.'/modul/*.php') ?: [] as $routeModul) {
+            require $routeModul;
+        }
+    });
 });

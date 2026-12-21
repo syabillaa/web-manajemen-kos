@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
         User::create(['name' => 'Admin Kos', 'email' => 'admin@kos.test', 'no_hp' => '081200000002', 'password' => 'password', 'role' => 'admin', 'status_akun' => 'aktif', 'must_change_password' => false]);
         $penyewa = User::create(['name' => 'Rina Penyewa', 'email' => 'rina@kos.test', 'no_hp' => '081200000003', 'password' => 'password', 'role' => 'penyewa', 'status_akun' => 'aktif', 'must_change_password' => false]);
         User::create(['name' => 'Sari Calon Penyewa', 'email' => 'sari@kos.test', 'no_hp' => '081200000004', 'password' => 'password', 'role' => 'calon_penyewa', 'status_akun' => 'aktif', 'must_change_password' => false]);
+        $baru = User::create(['name' => 'Bagas Penyewa Baru', 'email' => 'baru@kos.test', 'no_hp' => '081200000005', 'password' => 'password', 'role' => 'penyewa', 'status_akun' => 'aktif', 'must_change_password' => true]);
 
         $kos = Kos::create([
             'nama' => 'Arunika Kost',
@@ -61,6 +62,17 @@ class DatabaseSeeder extends Seeder
                 'foto' => $foto,
             ]);
         }
+
+        DB::table('penghunis')->insert([
+            'user_id' => $baru->id,
+            'kamar_id' => $kamars['104']->id,
+            'nama' => 'Bagas Penyewa Baru',
+            'tgl_mulai' => now()->toDateString(),
+            'harga_sewa' => $kamars['104']->harga,
+            'status' => 'menunggu_aktivasi',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
 
         // Rina menghuni kamar 102 dan punya satu tagihan
         $penghuniId = DB::table('penghunis')->insertGetId([

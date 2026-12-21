@@ -143,7 +143,15 @@
                                     <span class="kamar-chip chip-lain">+{{ $sisaFasilitas }} lagi</span>
                                 @endif
                             </div>
-                            <a href="{{ route('home') }}#kontak" class="btn btn-outline-kos mt-auto">Tanya Kamar Ini</a>
+                            @guest
+                                <a href="{{ route('register') }}" class="btn btn-outline-kos mt-auto">Ajukan Sewa</a>
+                            @else
+                                @if (Auth::user()->role === 'calon_penyewa')
+                                    <a href="{{ \Illuminate\Support\Facades\Route::has('calon.pengajuan.create') ? route('calon.pengajuan.create', ['kamar' => $kamar->id]) : route('dashboard') }}" class="btn btn-outline-kos mt-auto">Ajukan Sewa</a>
+                                @else
+                                    <a href="{{ route('dashboard') }}" class="btn btn-outline-kos mt-auto">Lihat Beranda</a>
+                                @endif
+                            @endguest
                         </div>
                     </article>
                 </div>

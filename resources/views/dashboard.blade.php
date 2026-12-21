@@ -43,6 +43,46 @@
                 </div>
             @endforeach
         </div>
+
+        @if ($perluTindakan)
+            <div class="mt-5">
+                <h2 class="h4 mb-3">Perlu tindakan</h2>
+                <div class="row g-3">
+                    @foreach ($perluTindakan as $item)
+                        <div class="col-md-4">
+                            <div class="kartu p-3 d-flex align-items-center gap-3 h-100">
+                                <div class="stat-ikon flex-shrink-0"><i class="bi {{ $item['ikon'] }}" aria-hidden="true"></i></div>
+                                <div>
+                                    <div class="fw-semibold">{{ $item['nilai'] }}</div>
+                                    <div class="teks-redup small">{{ $item['label'] }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+
+        <div class="mt-5">
+            <h2 class="h4 mb-3">Pengumuman terbaru</h2>
+            @forelse ($pengumumans as $item)
+                <article class="kartu p-3 mb-3">
+                    <div class="d-flex justify-content-between gap-3 align-items-start">
+                        <div>
+                            <div class="fw-semibold">{{ $item->judul }}</div>
+                            <p class="teks-redup small mb-0 mt-1">{{ \Illuminate\Support\Str::limit($item->isi, 120) }}</p>
+                        </div>
+                        @if ($item->penting)
+                            <span class="status-badge status-dipesan">Penting</span>
+                        @endif
+                    </div>
+                </article>
+            @empty
+                <div class="kartu p-4">
+                    <p class="teks-redup mb-0">Belum ada pengumuman.</p>
+                </div>
+            @endforelse
+        </div>
     @elseif ($user->role === 'penyewa')
         <div class="row g-4">
             <div class="col-md-6">
@@ -70,6 +110,39 @@
                     @endif
                 </article>
             </div>
+            <div class="col-12">
+                <article class="kartu p-4 reveal">
+                    <div class="stat-ikon"><i class="bi bi-chat-left-text" aria-hidden="true"></i></div>
+                    <div class="teks-redup small">Pengaduan terakhir</div>
+                    @if ($pengaduan)
+                        <p class="fw-semibold mb-1 mt-2">{{ $pengaduan->judul }}</p>
+                        <span class="status-badge status-dipesan">{{ str_replace('_', ' ', $pengaduan->status) }}</span>
+                    @else
+                        <p class="teks-redup mt-3 mb-0">Belum ada pengaduan.</p>
+                    @endif
+                </article>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <h2 class="h4 mb-3">Pengumuman terbaru</h2>
+            @forelse ($pengumumans as $item)
+                <article class="kartu p-3 mb-3">
+                    <div class="d-flex justify-content-between gap-3 align-items-start">
+                        <div>
+                            <div class="fw-semibold">{{ $item->judul }}</div>
+                            <p class="teks-redup small mb-0 mt-1">{{ \Illuminate\Support\Str::limit($item->isi, 120) }}</p>
+                        </div>
+                        @if ($item->penting)
+                            <span class="status-badge status-dipesan">Penting</span>
+                        @endif
+                    </div>
+                </article>
+            @empty
+                <div class="kartu p-4">
+                    <p class="teks-redup mb-0">Belum ada pengumuman aktif.</p>
+                </div>
+            @endforelse
         </div>
     @else
         <div class="row g-4">
@@ -79,7 +152,7 @@
                     <div class="teks-redup small">Pengajuan sewa terakhir</div>
                     @if ($pengajuan)
                         <div class="stat-angka mt-2">Kamar {{ $pengajuan->kamar_nomor }}</div>
-                        <span class="status-badge status-dipesan">{{ ucfirst($pengajuan->status) }}</span>
+                        <span class="status-badge status-dipesan">{{ str_replace('_', ' ', $pengajuan->status) }}</span>
                         @if ($pengajuan->alasan_penolakan)
                             <p class="mb-0 mt-3">Alasan penolakan: {{ $pengajuan->alasan_penolakan }}</p>
                         @endif
@@ -91,5 +164,37 @@
             </div>
         </div>
     @endif
+
+    <div class="mt-5">
+        <h2 class="h4 mb-3">Pintasan</h2>
+        <div class="row g-3">
+            @foreach ($pintasan as $item)
+                <div class="col-md-6 col-lg-4">
+                    @if (data_get($item, 'tersedia'))
+                        <a href="{{ data_get($item, 'url', route('dashboard')) }}" class="kartu kartu-hover p-4 h-100 d-block text-decoration-none">
+                            <div class="d-flex gap-3">
+                                <div class="stat-ikon flex-shrink-0"><i class="bi {{ data_get($item, 'ikon', 'bi-circle') }}" aria-hidden="true"></i></div>
+                                <div>
+                                    <div class="fw-semibold">{{ data_get($item, 'label') }}</div>
+                                    <div class="teks-redup small mt-1">{{ data_get($item, 'deskripsi') }}</div>
+                                </div>
+                            </div>
+                        </a>
+                    @else
+                        <div class="kartu p-4 h-100" aria-disabled="true" style="opacity:.72;">
+                            <div class="d-flex gap-3">
+                                <div class="stat-ikon flex-shrink-0"><i class="bi {{ data_get($item, 'ikon', 'bi-circle') }}" aria-hidden="true"></i></div>
+                                <div>
+                                    <div class="fw-semibold">{{ data_get($item, 'label') }}</div>
+                                    <div class="teks-redup small mt-1">{{ data_get($item, 'deskripsi') }}</div>
+                                    <span class="status-badge mt-2">Segera hadir</span>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+                </div>
+            @endforeach
+        </div>
+    </div>
 </div>
 @endsection

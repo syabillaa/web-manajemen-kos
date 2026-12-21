@@ -3,8 +3,8 @@ document.documentElement.classList.add('js');
 (function () {
     const root = document.documentElement;
     const kunciTema = 'tema';
-    const tombolTema = document.getElementById('toggleTema');
-    const ikonTema = document.getElementById('ikonTema');
+    const tombolTemaList = Array.from(document.querySelectorAll('[data-toggle-tema]'));
+    const ikonTemaList = Array.from(document.querySelectorAll('[data-ikon-tema]'));
     const kurangGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function bacaTema() {
@@ -34,30 +34,29 @@ document.documentElement.classList.add('js');
     }
 
     function perbaruiIkon(tema) {
-        if (!ikonTema) {
-            return;
-        }
+        ikonTemaList.forEach(function (ikonTema) {
+            ikonTema.classList.toggle('bi-moon-stars', tema !== 'dark');
+            ikonTema.classList.toggle('bi-sun', tema === 'dark');
+        });
 
-        ikonTema.classList.toggle('bi-moon-stars', tema !== 'dark');
-        ikonTema.classList.toggle('bi-sun', tema === 'dark');
-
-        if (tombolTema) {
+        tombolTemaList.forEach(function (tombolTema) {
             tombolTema.setAttribute('aria-label', tema === 'dark' ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
-        }
+            tombolTema.setAttribute('aria-pressed', tema === 'dark' ? 'true' : 'false');
+        });
     }
 
     const temaAwal = pilihTemaAwal();
     root.setAttribute('data-bs-theme', temaAwal);
     perbaruiIkon(temaAwal);
 
-    if (tombolTema) {
+    tombolTemaList.forEach(function (tombolTema) {
         tombolTema.addEventListener('click', function () {
             const temaBerikut = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
             root.setAttribute('data-bs-theme', temaBerikut);
             simpanTema(temaBerikut);
             perbaruiIkon(temaBerikut);
         });
-    }
+    });
 
     const navbar = document.querySelector('.nav-kos');
 
