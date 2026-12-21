@@ -881,8 +881,8 @@ html.js .hero-masuk.ketiga { animation-delay: .24s; }
     box-shadow: var(--bayang);
 }
 
-.footer-kos { margin-top: 0; }
-.footer-kos-landing {
+.footer-kos {
+    margin-top: 0;
     background: var(--footer-latar);
     color: var(--footer-teks);
     padding: 3.5rem 0 1.25rem;
@@ -901,8 +901,8 @@ html.js .hero-masuk.ketiga { animation-delay: .24s; }
 .footer-brand-teks { color: var(--footer-redup); max-width: 30rem; line-height: 1.75; }
 .footer-judul { font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--footer-judul); margin-bottom: 1rem; }
 .footer-tautan { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
-.footer-tautan a, .footer-kontak-list a, .footer-ringkas-kontak { color: var(--footer-teks); text-decoration: none; transition: color .2s ease, opacity .2s ease; }
-.footer-tautan a:hover, .footer-kontak-list a:hover, .footer-ringkas-kontak:hover { color: var(--footer-aksen); }
+.footer-tautan a, .footer-kontak-list a { color: var(--footer-teks); text-decoration: none; transition: color .2s ease, opacity .2s ease; }
+.footer-tautan a:hover, .footer-kontak-list a:hover { color: var(--footer-aksen); }
 .footer-kontak-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
 .footer-kontak-list li { display: flex; gap: .85rem; align-items: flex-start; color: var(--footer-redup); line-height: 1.7; }
 .footer-kontak-ikon {
@@ -929,23 +929,10 @@ html.js .hero-masuk.ketiga { animation-delay: .24s; }
 .footer-bottom-line { height: 1px; flex: 1 1 0; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--footer-aksen) 45%, transparent)); }
 .footer-bottom-line:last-child { background: linear-gradient(90deg, color-mix(in srgb, var(--footer-aksen) 45%, transparent), transparent); }
 .footer-copy { color: var(--footer-redup); font-size: .9rem; white-space: nowrap; }
-.footer-kos-ringkas {
-    background: var(--footer-latar); color: var(--footer-teks);
-    padding: 1rem 0; border-top: 1px solid var(--footer-garis);
-}
-.footer-ringkas-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.footer-ringkas-brand { display: inline-flex; align-items: center; gap: .75rem; }
-.footer-ringkas-nama { font-weight: 700; color: var(--footer-judul); }
-.footer-ringkas-kontak { display: inline-flex; align-items: center; gap: .65rem; color: var(--footer-redup); }
-.logo-gambar-sm { height: 34px; }
-
-/* Logo pada footer gelap */
 .footer-kos .logo-set--malam .logo-terang { display: none !important; }
 .footer-kos .logo-set--malam .logo-gelap { display: block !important; }
 .footer-kos .logo-plat { background: transparent; box-shadow: none; padding: 0; }
-.footer-kos .logo-set--malam .logo-plat--malam { background: transparent; box-shadow: none; padding: 0; }
 .footer-kos .logo-gambar { height: 42px; }
-.footer-kos .logo-gambar-sm { height: 34px; }
 
 
 .auth-halaman {
@@ -1360,7 +1347,7 @@ html.js .reveal.muncul {
     }
 
     .banner-ajakan { padding: 3rem 1.5rem; }
-    .footer-kos-landing { padding: 2.5rem 0 1.1rem; border-radius: 22px 22px 0 0; }
+    .footer-kos { padding: 2.5rem 0 1.1rem; border-radius: 22px 22px 0 0; }
 }
 
 @media (max-width: 767.98px) {
