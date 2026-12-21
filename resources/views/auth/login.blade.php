@@ -19,8 +19,8 @@
             <form method="POST" action="{{ route('login.proses') }}">
                 @csrf
                 <div class="mb-3">
-                    <label class="form-label" for="email">Email</label>
-                    <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" required autofocus>
+                    <label class="form-label" for="email">Email atau No HP</label>
+                    <input type="text" id="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" placeholder="nama@email.com atau 08xxxxxxxxxx" autocomplete="username" required autofocus>
                     @error('email')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
